@@ -9,12 +9,14 @@ WRITE_API_KEY = "8VSHK0EMJW1A9AFY"
 URL = "https://api.thingspeak.com/update"
 
 sense = SenseHat()
+#city = input("Enter city name (e.g., Hsinchu): ")
+#tz_name = input("Enter timezone (e.g., Asia/Taipei, Europe/Madrid): ")
 
 while True:
     temp = round(sense.get_temperature(), 2)
     data = {
         "time": datetime.datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m-%d %H:%M:%S"),
-        "city": "Hsinchu",
+        "city": "Hsinchu", #city
         "temperature": temp
     }
     json_str = json.dumps(data)
